@@ -1,70 +1,129 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:background="@color/backgroundLight">
+    android:background="@color/backgroundLight"
+    android:fillViewport="true">
 
-        <TextView
-            android:text="Medicine Details"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
-        <EditText
-            android:id="@+id/edtName"
-            android:hint="Medicine Name"
-            android:padding="12dp"
-            android:background="@drawable/edit_text_bg"
-            android:layout_marginBottom="16dp"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        <EditText
-            android:id="@+id/edtCategory"
-            android:hint="Category"
-            android:padding="12dp"
-            android:background="@drawable/edit_text_bg"
-            android:layout_marginBottom="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:text="Medicine Details"
+                    android:textColor="@color/primaryColorDark"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/edtPrice"
-            android:hint="Price"
-            android:inputType="numberDecimal"
-            android:padding="12dp"
-            android:background="@drawable/edit_text_bg"
-            android:layout_marginBottom="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@android:color/white"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="6dp">
 
-        <EditText
-            android:id="@+id/edtQuantity"
-            android:hint="Quantity"
-            android:inputType="number"
-            android:padding="12dp"
-            android:background="@drawable/edit_text_bg"
-            android:layout_marginBottom="24dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="24dp">
 
-        <Button
-            android:id="@+id/btnUpdate"
-            android:text="Update Medicine"
-            android:backgroundTint="@color/primaryColor"
-            android:textColor="@android:color/white"
-            android:layout_marginBottom="12dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="16dp"
+                                    android:hint="Medicine Name"
+                                    app:boxCornerRadiusBottomEnd="12dp"
+                                    app:boxCornerRadiusBottomStart="12dp"
+                                    app:boxCornerRadiusTopEnd="12dp"
+                                    app:boxCornerRadiusTopStart="12dp">
 
-        <Button
-            android:id="@+id/btnDelete"
-            android:text="Delete Medicine"
-            android:backgroundTint="@color/errorColor"
-            android:textColor="@android:color/white"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-</LinearLayout>
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/edtName"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:textColor="@color/primaryColorDark"/>
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="16dp"
+                                    android:hint="Category"
+                                    app:boxCornerRadiusBottomEnd="12dp"
+                                    app:boxCornerRadiusBottomStart="12dp"
+                                    app:boxCornerRadiusTopEnd="12dp"
+                                    app:boxCornerRadiusTopStart="12dp">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/edtCategory"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:textColor="@color/primaryColorDark"/>
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="16dp"
+                                    android:hint="Price"
+                                    app:boxCornerRadiusBottomEnd="12dp"
+                                    app:boxCornerRadiusBottomStart="12dp"
+                                    app:boxCornerRadiusTopEnd="12dp"
+                                    app:boxCornerRadiusTopStart="12dp">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/edtPrice"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:inputType="numberDecimal"
+                                            android:textColor="@color/primaryColorDark"/>
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="24dp"
+                                    android:hint="Quantity"
+                                    app:boxCornerRadiusBottomEnd="12dp"
+                                    app:boxCornerRadiusBottomStart="12dp"
+                                    app:boxCornerRadiusTopEnd="12dp"
+                                    app:boxCornerRadiusTopStart="12dp">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/edtQuantity"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:inputType="number"
+                                            android:textColor="@color/primaryColorDark"/>
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnUpdate"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="52dp"
+                                    android:layout_marginBottom="12dp"
+                                    android:backgroundTint="@color/primaryColor"
+                                    android:text="Update Medicine"
+                                    android:textColor="@android:color/white"
+                                    android:textStyle="bold"
+                                    app:cornerRadius="14dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnDelete"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="52dp"
+                                    android:backgroundTint="@color/errorColor"
+                                    android:text="Delete Medicine"
+                                    android:textColor="@android:color/white"
+                                    android:textStyle="bold"
+                                    app:cornerRadius="14dp" />
+                        </LinearLayout>
+                </androidx.cardview.widget.CardView>
+        </LinearLayout>
+</ScrollView>

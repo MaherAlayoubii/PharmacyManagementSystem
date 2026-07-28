@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
 import com.maher.pharmacymanagementsystem.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
@@ -24,10 +25,16 @@ public class MainActivity extends AppCompatActivity {
         binding.btnViewMedicines.setOnClickListener(v ->
                 startActivity(new Intent(this, MedicineListActivity.class)));
 
+        binding.btnBrowseApi.setOnClickListener(v ->
+                startActivity(new Intent(this, ApiMedicinesActivity.class)));
 
         binding.btnAbout.setOnClickListener(v ->
                 startActivity(new Intent(this, AboutActivity.class)));
 
-
+        binding.btnLogout.setOnClickListener(v -> {
+            FirebaseAuth.getInstance().signOut();
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+        });
     }
 }

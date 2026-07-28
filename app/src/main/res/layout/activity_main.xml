@@ -2,51 +2,98 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
+    android:background="@color/backgroundLight"
     android:orientation="vertical"
-    android:background="@color/backgroundLight">
+    android:padding="28dp">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Dashboard"
+            android:textColor="@color/primaryColorDark"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edit_text_bg"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="Logout"
+            android:textColor="@color/errorColor"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="Dashboard"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:layout_marginBottom="20dp"
+        android:text="Manage your pharmacy inventory"
+        android:textColor="@color/secondaryColor"
+        android:textSize="14sp" />
 
     <ImageView
         android:id="@+id/imageView3"
-        android:layout_width="250dp"
-        android:layout_height="250dp"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
         android:layout_gravity="center"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="24dp"
         app:srcCompat="@drawable/pharmacy_" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddMedicine"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_height="54dp"
+        android:layout_marginBottom="14dp"
         android:backgroundTint="@color/primaryColor"
         android:text="Add Medicine"
-        android:textColor="@android:color/white" />
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        app:cornerRadius="14dp" />
 
-        <Button
-            android:id="@+id/btnViewMedicines"
-            android:text="View Medicines"
-            android:backgroundTint="@color/primaryColorDark"
-            android:textColor="@android:color/white"
-            android:layout_marginBottom="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnViewMedicines"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginBottom="14dp"
+        android:backgroundTint="@color/primaryColorDark"
+        android:text="View Medicines"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        app:cornerRadius="14dp" />
 
-        <Button
-            android:id="@+id/btnAbout"
-            android:text="About App"
-            android:backgroundTint="@color/secondaryColor"
-            android:textColor="@android:color/white"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBrowseApi"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginBottom="14dp"
+        android:backgroundTint="@color/primaryColor"
+        android:text="Browse Medicines Online"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        app:cornerRadius="14dp" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAbout"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:backgroundTint="@color/secondaryColor"
+        android:text="About App"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        app:cornerRadius="14dp" />
+
+
+
+</LinearLayout>

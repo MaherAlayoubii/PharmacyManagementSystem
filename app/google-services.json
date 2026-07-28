@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "46846688133",
+    "project_id": "pharmacymanagementsystem-dd381",
+    "storage_bucket": "pharmacymanagementsystem-dd381.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:46846688133:android:431e7a0dc59fa03e53e2ec",
+        "android_client_info": {
+          "package_name": "com.maher.pharmacymanagementsystem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1vn_0jQqkHg7MAvHKT9lKBENX9z3oV40"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

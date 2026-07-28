@@ -7,13 +7,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.maher.pharmacymanagementsystem.databinding.ActivityMedicineDetailsBinding;
 
-import java.util.ArrayList;
-
 public class MedicineDetailsActivity extends AppCompatActivity {
 
     private ActivityMedicineDetailsBinding binding;
-    private ArrayList<Medicine> medicineList;
-    private int position;
+    private Medicine medicine;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,17 +18,16 @@ public class MedicineDetailsActivity extends AppCompatActivity {
         binding = ActivityMedicineDetailsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        medicineList = MedicineManager.getMedicines(this);
-
-        if (medicineList.size() == 0) {
-            Toast.makeText(this, "No medicines available", Toast.LENGTH_SHORT).show();
+        long id = getIntent().getLongExtra("medicineId", -1);
+        if (id == -1) {
+            Toast.makeText(this, "Invalid medicine selected", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        position = getIntent().getIntExtra("position", -1);
-        if (position == -1 || position >= medicineList.size()) {
-            Toast.makeText(this, "Invalid medicine selected", Toast.LENGTH_SHORT).show();
+        medicine = MedicineManager.getMedicineById(this, id);
+        if (medicine == null) {
+            Toast.makeText(this, "Medicine not found", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -41,31 +37,25 @@ public class MedicineDetailsActivity extends AppCompatActivity {
     }
 
     private void loadMedicineData() {
-        Medicine m = medicineList.get(position);
-
-        binding.edtName.setText(m.getName());
-        binding.edtCategory.setText(m.getCategory());
-        binding.edtPrice.setText(String.valueOf(m.getPrice()));
-        binding.edtQuantity.setText(String.valueOf(m.getQuantity()));
+        binding.edtName.setText(medicine.getName());
+        binding.edtCategory.setText(medicine.getCategory());
+        binding.edtPrice.setText(String.valueOf(medicine.getPrice()));
+        binding.edtQuantity.setText(String.valueOf(medicine.getQuantity()));
     }
 
     private void setupButtons() {
-
         binding.btnUpdate.setOnClickListener(v -> {
-            Medicine m = medicineList.get(position);
+            medicine.setName(binding.edtName.getText().toString());
+            medicine.setCategory(binding.edtCategory.getText().toString());
+            medicine.setPrice(Double.parseDouble(binding.edtPrice.getText().toString()));
+            medicine.setQuantity(Integer.parseInt(binding.edtQuantity.getText().toString()));
 
-            m.setName(binding.edtName.getText().toString());
-            m.setCategory(binding.edtCategory.getText().toString());
-            m.setPrice(Double.parseDouble(binding.edtPrice.getText().toString()));
-            m.setQuantity(Integer.parseInt(binding.edtQuantity.getText().toString()));
-
-            MedicineManager.saveMedicines(this, medicineList);
+            MedicineManager.updateMedicine(this, medicine);
             Toast.makeText(this, "Medicine updated successfully", Toast.LENGTH_SHORT).show();
         });
 
         binding.btnDelete.setOnClickListener(v -> {
-            medicineList.remove(position);
-            MedicineManager.saveMedicines(this, medicineList);
+            MedicineManager.deleteMedicine(this, medicine.getId());
             Toast.makeText(this, "Medicine deleted", Toast.LENGTH_SHORT).show();
             finish();
         });

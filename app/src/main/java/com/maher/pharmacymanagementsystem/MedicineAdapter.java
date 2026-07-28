@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -16,8 +15,8 @@ import java.util.ArrayList;
 
 public class MedicineAdapter extends RecyclerView.Adapter<MedicineAdapter.MedicineViewHolder> {
 
-    private Context context;
-    private ArrayList<Medicine> medicineList;
+    private final Context context;
+    private final ArrayList<Medicine> medicineList;
 
     public MedicineAdapter(Context context, ArrayList<Medicine> medicineList) {
         this.context = context;
@@ -39,13 +38,8 @@ public class MedicineAdapter extends RecyclerView.Adapter<MedicineAdapter.Medici
         holder.txtPrice.setText("Price: $" + m.getPrice());
 
         holder.btnDetails.setOnClickListener(v -> {
-            if (medicineList.size() == 0) {
-                Toast.makeText(context, "No medicines available", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
             Intent intent = new Intent(context, MedicineDetailsActivity.class);
-            intent.putExtra("position", position);
+            intent.putExtra("medicineId", m.getId());
             context.startActivity(intent);
         });
     }
@@ -56,7 +50,6 @@ public class MedicineAdapter extends RecyclerView.Adapter<MedicineAdapter.Medici
     }
 
     static class MedicineViewHolder extends RecyclerView.ViewHolder {
-
         TextView txtName, txtPrice;
         Button btnDetails;
 

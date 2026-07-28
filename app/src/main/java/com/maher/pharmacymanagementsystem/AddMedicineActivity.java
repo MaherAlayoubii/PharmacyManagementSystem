@@ -6,8 +6,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.maher.pharmacymanagementsystem.databinding.ActivityAddMedicineBinding;
 
-import java.util.ArrayList;
-
 public class AddMedicineActivity extends AppCompatActivity {
     private ActivityAddMedicineBinding binding;
 
@@ -18,18 +16,13 @@ public class AddMedicineActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.btnSave.setOnClickListener(v -> {
-            ArrayList<Medicine> list = MedicineManager.getMedicines(this);
-
-            list.add(new Medicine(
+            MedicineManager.addMedicine(this, new Medicine(
                     binding.edtName.getText().toString(),
                     binding.edtCategory.getText().toString(),
                     Double.parseDouble(binding.edtPrice.getText().toString()),
                     Integer.parseInt(binding.edtQuantity.getText().toString())
             ));
-
-            MedicineManager.saveMedicines(this, list);
             finish();
         });
-
     }
 }

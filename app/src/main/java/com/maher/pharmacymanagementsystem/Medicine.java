@@ -1,11 +1,11 @@
 package com.maher.pharmacymanagementsystem;
 
 public class Medicine {
+    private long id;
     private String name;
     private String category;
     private double price;
     private int quantity;
-
 
     public Medicine(String name, String category, double price, int quantity) {
         this.name = name;
@@ -14,6 +14,13 @@ public class Medicine {
         this.quantity = quantity;
     }
 
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
 
     public String getName() {
         return name;
